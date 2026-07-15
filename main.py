@@ -1,6 +1,7 @@
-def main():
-    print("Hello from fastapi-2-0!")
+from fastapi import FastAPI
 
+app = FastAPI()
 
-if __name__ == "__main__":
-    main()
+@app.get("/")
+def home():
+    return {"message":"Hello world from FastAPI VENV"}
