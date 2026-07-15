@@ -1,12 +1,16 @@
 from fastapi import FastAPI
-
+from pydantic import BaseModel
 
 app = FastAPI()
 
+class User(BaseModel): # creating a schema for user
+    name: str
+    age: int
 
 @app.post("/create-user")
-def create_user(name:str, age:int): # name and age are required parameters and data validation is also happening as we have specified the data type 
+def create_user(user:User): # data validation happens here
+        
     return{
-        "name" : name,
-        "age" : age
+        "messsage": "user has been created",
+        "data": user
     }
