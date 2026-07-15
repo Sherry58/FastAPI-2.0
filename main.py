@@ -9,3 +9,7 @@ def get_users(name : str = None): #optional parameter , in case no value is pass
 @app.get("/products")
 def get_products(limit: int = 10): # setting default value to 10 , in case no value is passed as query parameter
     return {"limit" : limit}    
+
+@app.get("/items")
+def get_items(name:str = None , price:float = 0): #keeping optional parameter as name and default parameter as price as = 0    
+    return {"name" : name , "price" : price}     
