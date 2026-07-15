@@ -1,6 +1,20 @@
-def main():
-    print("Hello from fastapi-2-0!")
+from fastapi import FastAPI
 
+app = FastAPI()
 
-if __name__ == "__main__":
-    main()
+# Home Route
+@app.get("/")
+def home():
+    return {"message":"Welcome to FastApi"}
+
+#About Route
+@app.get("/about")
+def about():
+    return {"message":"This is About Page"}
+
+#Users Route
+@app.get("/users")
+def users():
+    return {
+        "users":["Mohit","Rohit","Amit"]
+    }
